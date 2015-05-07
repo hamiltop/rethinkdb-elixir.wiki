@@ -4,15 +4,19 @@ Note: This guide is a work in progress, and is based off of the [official Ten mi
 
 > **Before you start:**
 > * Make sure you’ve installed [RethinkDB](http://www.rethinkdb.com/install) —it should only take a minute!
-> * Make also sure that you’ve got an [Elixir-ExrethinkDB project](Setup-A-ExrethinkDB-Project) setup and configured.
 > * Read the thirty-second [ thirty-second quickstart](http://www.rethinkdb.com/docs/quickstart/).
+> * Make also sure that you’ve got an [Elixir-ExrethinkDB project](Setup-A-ExrethinkDB-Project) setup and configured.
+
 
 
 <p align="center">
   <img src="http://www.rethinkdb.com/assets/images/docs/api_illustrations/10-minute-guide_javascript.png"/>
 </p>
 
-### Import the driver
+### How this guide varies from the official ten minute guide.
+This guide is similar to the official RethinkDB ten minute guide, but is distinctly different in that it allows you to work with an actual Elixir project rather than just working through an interactive shell.  The advantage to this approach is that you're able to create code that better represents a real project.
+
+### Using the ExrethinkDB driver in a Elixir module.
 
 First, start [interactive Elixir](http://elixir-lang.org/getting-started/introduction.html):
 
