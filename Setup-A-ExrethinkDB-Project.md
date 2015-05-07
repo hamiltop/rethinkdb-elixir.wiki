@@ -58,7 +58,8 @@ Randomized with seed 216553
 ```
 Note: If everything is working properly, you should have similar results.
 
-* Edit the **mix.exs** file so that it includes the ExrethinkDB driver as project dependency.  This can be done with any text editor you have available.  Once you have the file open in the text editor, add the following line in the "Dependencies" section:
+* Edit the **mix.exs** file so that it includes the ExrethinkDB driver as project dependency.  This can be done with any text editor you have available.  Once you have the file open in the text editor, add the following line in the "Dependencies" section, and save the file.
+
 ```
   defp deps do
     [{:exrethinkdb, github: "hamiltop/exrethinkdb"}]
