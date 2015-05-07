@@ -2,7 +2,7 @@
 [Elixir](http://elixir-lang.org/), Like other languages, can be used interactively from a shell environment, or with scripts in a similar fashion to Python, Ruby, and others.  However, it's most often used in a complete project using the "[Mix](http://elixir-lang.org/getting-started/mix-otp/introduction-to-mix.html)" utility.  It's important to be familiar with using [Mix](http://elixir-lang.org/getting-started/mix-otp/introduction-to-mix.html), as it will be the foundation of the majority of your Elixir projects. 
 
 > In a nutshell, **[Mix](http://elixir-lang.org/getting-started/mix-otp/introduction-to-mix.html)** is a 
-> build tool that provides tasks for creating, compiling, testing Elixir projects, as well as handling dependencies, and more. 
+> build tool that provides tasks for creating, compiling, testing, handling dependencies, and more. 
 
 ### An Example Project
 Lets create an example project that gets us ready to use the ExrethinkDB driver.  Naturally, you need to have [Erlang](http://www.erlang.org), and [Elixir](http://elixir-lang.org/) installed and working properly before proceeding.  This guide also assumes that you are using a *nix based operating system like Ubuntu Linux.
