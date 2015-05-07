@@ -7,7 +7,10 @@
 ### An Example Project
 Lets create an example project that gets us ready to use the ExrethinkDB driver.  Naturally, you need to have [Erlang](http://www.erlang.org), and [Elixir](http://elixir-lang.org/) installed and working properly before proceeding.  This guide also assumes that you are using a *nix based operating system like Ubuntu Linux.
 
- 
+1. Open a terminal window (ctrl + alt + t).
+2. Create a directory for the project: mkdir example1
+3. Change into the project directory: cd example1/
+4. 
 
 
 
