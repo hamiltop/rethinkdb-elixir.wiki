@@ -4,7 +4,7 @@ Note: This guide is a work in progress, and is based off of the [official Ten mi
 
 > **Before you start:**
 > * Make sure you’ve installed [RethinkDB](http://www.rethinkdb.com/install) —it should only take a minute!
-> * Make also sure you’ve installed the ExrethinkDB driver.
+> * Make also sure you’ve got an [Elixir project](Setup-A-ExrethinkDB-Project) setup and configured using the ExrethinkDB driver.
 > * Read the thirty-second [ thirty-second quickstart](http://www.rethinkdb.com/docs/quickstart/).
 
 
