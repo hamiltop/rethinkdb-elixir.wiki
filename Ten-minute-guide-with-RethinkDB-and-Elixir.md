@@ -1,4 +1,4 @@
-Note: This is currently a work in progress!
+Note: This guide is a work in progress, and is based off of the [official Ten minute Guide!](http://www.rethinkdb.com/docs/guide/javascript/)
 
 ##  Ten-minute guide with RethinkDB and Elixir with ExrethinkDB
 
