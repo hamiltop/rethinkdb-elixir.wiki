@@ -117,7 +117,7 @@ Unpacked package tarball (/home/youruseraccount/.hex/packages/poison-1.4.0.tar)
   locked at a533eaf
   the dependency build is outdated, please run `mix deps.compile`
 ```
-- To resolve the outdated build issue, all we need to do is follow the instructions at the end of the last commands output.  You will notice that the next command in this process is usually there to guide us; a nice touch from the great people working on Elixir.  Another nice touch, is that fact that **Mix** is also resolving the **poision** dependency that's required by ExrethinkDB with out our intervention. 
+- To resolve the outdated build issue, all we need to do is follow the instructions at the end of the last commands output.  You will notice that the next command in this process is usually there to guide us; a nice touch from the great people working on Elixir.  Another nice touch, is that fact that **Mix** is also resolving the **[poison](https://hex.pm/packages/poison)** dependency that's required by ExrethinkDB with out our intervention. 
 
 ```
 example1/ex1$ mix deps.compile
@@ -141,7 +141,7 @@ Compiled lib/exrethinkdb/response.ex
 Compiled lib/exrethinkdb/query.ex
 Generated exrethinkdb app
 ```
-- When we execute the **mix deps** command again, we find that ExrethinkDB and Poision are ready to go.
+- When we execute the **mix deps** command again, we find that ExrethinkDB and [Poison](https://hex.pm/packages/poison) are ready to go.
 
 ```
 example1/ex1$ mix deps
@@ -155,6 +155,46 @@ example1/ex1$ mix deps
   ok
 
 ```
+
+### Updating ExrethinkDB and other dependancies.
+
+-  As ExrethinkDB, and other libraries evolve they need to be updated to the newest version.  One way to do this is as follows:
+
+```
+example1/ex1$ mix deps.update --all
+```
+```
+* Updating exrethinkdb (git://github.com/hamiltop/exrethinkdb.git)
+Running dependency resolution
+Dependency resolution completed successfully
+  poison: v1.4.0
+```
+```
+example1/ex1$ mix deps
+```
+* poison 1.4.0 (Hex package)
+  locked at 1.4.0 (poison)
+  ok
+* exrethinkdb (git://github.com/hamiltop/exrethinkdb.git)
+  locked at a533eaf
+  the dependency build is outdated, please run `mix deps.compile`
+```
+
+```
+example1/ex1$ mix deps.compile
+```
+```
+example1/ex1$ mix deps
+```
+```
+* poison 1.4.0 (Hex package)
+  locked at 1.4.0 (poison)
+  ok
+* exrethinkdb 0.0.2 (git://github.com/hamiltop/exrethinkdb.git)
+  locked at a533eaf
+  ok
+```
+
 
 
 
