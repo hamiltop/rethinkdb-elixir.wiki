@@ -105,6 +105,44 @@ Unpacked package tarball (/home/youruseraccount/.hex/packages/poison-1.4.0.tar)
 
 ``` 
 
+- When we execute the "$mix deps" command again we notice that the dependency build is outdated.
+```
+ example1/ex1$ mix deps
+```
+```
+* poison (Hex package)
+  locked at 1.4.0 (poison)
+  the dependency build is outdated, please run `mix deps.compile`
+* exrethinkdb (git://github.com/hamiltop/exrethinkdb.git)
+  locked at a533eaf
+  the dependency build is outdated, please run `mix deps.compile`
+```
+- To resolve the outdated build issued, all we need to do is follow the instructions at the end of the last commands output.  You will notice that the next command in this process is usually there to guide us; a nice touch from the great people working on Elixir.  Another nice touch, is that fact that **Mix** is also resolving the **poision** dependency that's required by ExrethinkDB with out our intervention. 
+
+```
+example1/ex1$ mix deps.compile
+```
+```==> poison
+Compiled lib/poison.ex
+Compiled lib/poison/parser.ex
+Compiled lib/poison/decoder.ex
+Compiled lib/poison/encoder.ex
+Generated poison app
+==> exrethinkdb
+Compiled lib/exrethinkdb/lambda.ex
+Compiled lib/exrethinkdb/query/macros.ex
+Compiled lib/exrethinkdb.ex
+Compiled lib/exrethinkdb/connection.ex
+Compiled lib/exrethinkdb/query/joins.ex
+Compiled lib/exrethinkdb/query/string_manipulation.ex
+Compiled lib/exrethinkdb/query/math_logic.ex
+Compiled lib/exrethinkdb/response.ex
+Compiled lib/exrethinkdb/query.ex
+Generated exrethinkdb app
+```
+
+
+
 
 
 
