@@ -172,6 +172,7 @@ Dependency resolution completed successfully
 ```
 example1/ex1$ mix deps
 ```
+```
 * poison 1.4.0 (Hex package)
   locked at 1.4.0 (poison)
   ok
@@ -179,7 +180,6 @@ example1/ex1$ mix deps
   locked at a533eaf
   the dependency build is outdated, please run `mix deps.compile`
 ```
-
 ```
 example1/ex1$ mix deps.compile
 ```
