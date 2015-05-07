@@ -194,6 +194,7 @@ example1/ex1$ mix deps
   locked at a533eaf
   ok
 ```
+- The findal **mix deps** command indicates that everything is up to date and ready to use.
 
 
 
