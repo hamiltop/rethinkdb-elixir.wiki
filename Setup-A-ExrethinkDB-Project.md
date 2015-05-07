@@ -196,6 +196,33 @@ example1/ex1$ mix deps
 ```
 - The findal **mix deps** command indicates that everything is up to date and ready to use.
 
+### Compile the example module from the interactive shell.
+
+-  You can compile the example module from the interactive shell **[$iex](http://elixir-lang.org/getting-started/introduction.html)** with these simple commands.
+
+- From the project directory:
+```
+example1/ex1$ iex
+```
+```
+Erlang/OTP 17 [erts-6.4] [source-2e19e2f] [64-bit] [smp:8:8] [async-threads:10] [hipe] [kernel-poll:false]
+
+Interactive Elixir (1.0.4) - press Ctrl+C to exit (type h() ENTER for help)
+iex(1)> 
+```
+- Once **[$iex](http://elixir-lang.org/getting-started/introduction.html)** is up and running, you can compile the module.
+
+```
+iex(1)> c "ex1.ex","lib"
+```
+```
+[EX1]
+```
+- The "c" in the above command stands for compile.  "ex1.ex" is the file name, and "lib" is the directory that the file is located in the project.
+
+
+
+
 
 
 
