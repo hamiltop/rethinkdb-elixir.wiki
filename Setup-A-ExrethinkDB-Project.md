@@ -20,6 +20,8 @@ Lets create an example project that gets us ready to use the ExrethinkDB driver.
 
 ```
 example1$ mix new ex1 --module EX1
+```
+```
 * creating README.md
 * creating .gitignore
 * creating mix.exs
@@ -45,8 +47,11 @@ Run `mix help` for more commands.
 
 ```
 $ cd ex1
-
+```
+```
 $ mix test
+```
+```
 Compiled lib/ex1.ex
 Generated ex1 app
 .
@@ -64,8 +69,43 @@ Note: If everything is working properly, you should have similar results.
   defp deps do
     [{:exrethinkdb, github: "hamiltop/exrethinkdb"}]
   end
+```
+
+* Now we are ready to use the Mix utility to get the ExrethinkDB driver, and get it ready for use in the project.  From the project directory execute the following commands:
+
+- Use Mix to check for dependencies.
+```
+example1/ex1$ mix deps
+```
+```
+* exrethinkdb (git://github.com/hamiltop/exrethinkdb.git)
+  the dependency is not available, run `mix deps.get`
+```
+- You will notice that the ExrethinkDB driver dependency is not not available, so lets get it:
 
 ```
+example1/ex1$ mix deps.get
+```
+```
+* Getting exrethinkdb (git://github.com/hamiltop/exrethinkdb.git)
+Cloning into '/home/youruseraccount/example1/ex1/deps/exrethinkdb'...
+remote: Counting objects: 292, done.        
+remote: Compressing objects: 100% (77/77), done.        
+remote: Total 292 (delta 30), reused 0 (delta 0), pack-reused 213        
+Receiving objects: 100% (292/292), 57.47 KiB | 0 bytes/s, done.
+Resolving deltas: 100% (121/121), done.
+Checking connectivity... done.
+Running dependency resolution
+Dependency resolution completed successfully
+  poison: v1.4.0
+* Getting poison (Hex package)
+Checking package (https://s3.amazonaws.com/s3.hex.pm/tarballs/poison-1.4.0.tar)
+Using locally cached package
+Unpacked package tarball (/home/youruseraccount/.hex/packages/poison-1.4.0.tar)
+
+``` 
+
+
 
 
 
