@@ -1,12 +1,12 @@
 Note: This guide is a work in progress, and is based off of the [official Ten minute Guide!](http://www.rethinkdb.com/docs/guide/javascript/)
 
-##  Ten-minute guide with RethinkDB and Elixir with ExrethinkDB
-
+##  Ten-minute guide with RethinkDB and Elixir
+```
 **Before you start:**
 * Make sure you’ve installed [RethinkDB](http://www.rethinkdb.com/install) —it should only take a minute!
 * Make also sure you’ve installed the ExrethinkDB driver.
 * Read the thirty-second [ thirty-second quickstart](http://www.rethinkdb.com/docs/quickstart/).
-
+```
 <p align="center">
   <img src="http://www.rethinkdb.com/assets/images/docs/api_illustrations/10-minute-guide_javascript.png"/>
 </p>
