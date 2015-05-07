@@ -38,7 +38,34 @@ You can use mix to compile it, test it, and more:
     mix test
 
 Run `mix help` for more commands.
+
 ```
+
+* As noted at the end of the generated project console log, you should change into the project directory, and run the mix text command just to verify that the project is setup and working properly.
+
+```
+$ cd ex1
+
+$ mix test
+Compiled lib/ex1.ex
+Generated ex1 app
+.
+
+Finished in 0.03 seconds (0.03s on load, 0.00s on tests)
+1 tests, 0 failures
+
+Randomized with seed 216553
+```
+Note: If everything is working properly, you should have similar results.
+
+* Edit the **mix.exs** file so that it includes the ExrethinkDB driver as project dependency.  This can be done with any text editor you have available.  Once you have the file open in the text editor, add the following line in the "Dependencies" section:
+```
+  defp deps do
+    [{:exrethinkdb, github: "hamiltop/exrethinkdb"}]
+  end
+
+```
+
 
 
 
