@@ -7,15 +7,16 @@ Note: This guide is a work in progress, and is based off of the [official Ten mi
 > * Make also sure you’ve installed the ExrethinkDB driver.
 > * Read the thirty-second [ thirty-second quickstart](http://www.rethinkdb.com/docs/quickstart/).
 
+
 <p align="center">
   <img src="http://www.rethinkdb.com/assets/images/docs/api_illustrations/10-minute-guide_javascript.png"/>
 </p>
 
 ### Import the driver
 
-First, start :
+First, start [interactive Elixir](http://elixir-lang.org/getting-started/introduction.html):
 
-$ iex
+`$ iex`
 
 Then, import the RethinkDB driver:
 
