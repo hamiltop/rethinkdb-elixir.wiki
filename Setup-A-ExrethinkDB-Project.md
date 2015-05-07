@@ -122,7 +122,8 @@ Unpacked package tarball (/home/youruseraccount/.hex/packages/poison-1.4.0.tar)
 ```
 example1/ex1$ mix deps.compile
 ```
-```==> poison
+```
+==> poison
 Compiled lib/poison.ex
 Compiled lib/poison/parser.ex
 Compiled lib/poison/decoder.ex
