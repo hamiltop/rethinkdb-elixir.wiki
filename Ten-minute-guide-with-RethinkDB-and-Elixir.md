@@ -8,7 +8,7 @@ Note: This guide is a work in progress, and is based off of the [official Ten mi
 * Read the thirty-second [ thirty-second quickstart](http://www.rethinkdb.com/docs/quickstart/).
 
 <p align="center">
-![Ten-minute Guide Logo](http://www.rethinkdb.com/assets/images/docs/api_illustrations/10-minute-guide_javascript.png)
+  <img src="http://www.rethinkdb.com/assets/images/docs/api_illustrations/10-minute-guide_javascript.png"/>
 </p>
 
 ### Import the driver
