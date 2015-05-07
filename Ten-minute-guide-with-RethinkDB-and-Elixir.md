@@ -86,46 +86,26 @@ We can also efficiently retrieve documents by their primary key using the get co
 Since primary keys are unique, the get command returns a single document. This way we can retrieve the document directly without converting a cursor to an array.
 
 Learn more about how RethinkDB can efficiently retrieve documents with secondary indexes.
-Realtime feeds
+
+### Realtime feeds
+
 Feel free to skip this section if you don’t want to learn about realtime feeds yet. You can always go back and start a feed later.
+
 RethinkDB inverts the traditional database architecture by exposing an exciting new access model – instead of polling for changes, the developer can tell RethinkDB to continuously push updated query results to applications in realtime.
 
 To start a feed, open a new terminal and open a new RethinkDB connection. Then, run the following query:
 
-r.table('authors').changes().run(connection, function(err, cursor) {
-    if (err) throw err;
-    cursor.each(function(err, row) {
-        if (err) throw err;
-        console.log(JSON.stringify(row, null, 2));
-    });
-});
+
 Now switch back to your first terminal. We’ll be updating and deleting some documents in the next two sections. As we run these commands, the feed will push notifications to your program. The code above will print the following messages in the second terminal:
 
-{
-  "new_val": {
-    "id": "1d854219-85c6-4e6c-8259-dbda0ab386d4",
-    "name": "Laura Roslin",
-    "posts": [...],
-    "tv_show": "Battlestar Galactica",
-    "type": "fictional"
-  },
-  "old_val": {
-    "id": "1d854219-85c6-4e6c-8259-dbda0ab386d4",
-    "name": "Laura Roslin",
-    "posts": [...],
-    "tv_show": "Battlestar Galactica"
-  }
-}
-RethinkDB will notify your program of all changes in the authors table and will include the old value and the new value of each modified document. See the changefeeds documentation entry for more details on how to use realtime feeds in RethinkDB.
 
-Update documents
+RethinkDB will notify your program of all changes in the authors table and will include the old value and the new value of each modified document. See the [changefeeds ](http://www.rethinkdb.com/docs/changefeeds)documentation entry for more details on how to use realtime feeds in RethinkDB.
+
+### Update documents
+
 Let’s update all documents in the authors table and add a type field to note that every author so far is fictional:
 
-r.table('authors').update({type: "fictional"}).
-    run(connection, function(err, result) {
-        if (err) throw err;
-        console.log(JSON.stringify(result, null, 2));
-    });
+
 Since we changed three documents, the result should look like this:
 
 {
@@ -136,15 +116,10 @@ Since we changed three documents, the result should look like this:
     "errors": 0,
     "deleted":0
 }
+
 Note that we first selected every author in the table, and then chained the update command to the end of the query. We could also update a subset of documents by filtering the table first. Let’s update William Adama’s record to note that he has the rank of Admiral:
 
-r.table('authors').
-    filter(r.row("name").eq("William Adama")).
-    update({rank: "Admiral"}).
-    run(connection, function(err, result) {
-        if (err) throw err;
-        console.log(JSON.stringify(result, null, 2));
-    });
+
 Since we only updated one document, we get back this object:
 
 {
@@ -157,27 +132,16 @@ Since we only updated one document, we get back this object:
 }
 The update command allows changing existing fields in the document, as well as values inside of arrays. Let’s suppose Star Trek archaeologists unearthed a new speech by Jean-Luc Picard that we’d like to add to his posts:
 
-r.table('authors').filter(r.row("name").eq("Jean-Luc Picard")).
-    update({posts: r.row("posts").append({
-        title: "Shakespeare",
-        content: "What a piece of work is man..."})
-    }).run(connection, function(err, result) {
-        if (err) throw err;
-        console.log(JSON.stringify(result, null, 2));
-    });
+
 After processing this query, RethinkDB will add an additional post to Jean-Luc Picard’s document.
 
-Browse the API reference for many more array operations available in RethinkDB.
-Delete documents
+Browse the [API reference](http://www.rethinkdb.com/api/javascript/) for many more array operations available in RethinkDB.
+
+### Delete documents
+
 Suppose we’d like to trim down our database and delete every document with less than three posts (sorry Laura and Jean-Luc):
 
-r.table('authors').
-    filter(r.row('posts').count().lt(3)).
-    delete().
-    run(connection, function(err, result) {
-        if (err) throw err;
-        console.log(JSON.stringify(result, null, 2));
-    });
+
 Since we have two authors with less than two posts, the result is:
 
 {
@@ -188,7 +152,10 @@ Since we have two authors with less than two posts, the result is:
     "errors": 0,
     "deleted": 2
 }
-Learn more
+
+
+### Learn more
+
 Want to keep learning? Dive into the documentation:
 Read the introduction to RQL to learn about the ReQL concepts in more depth.
 Learn how to use map-reduce in RethinkDB.
