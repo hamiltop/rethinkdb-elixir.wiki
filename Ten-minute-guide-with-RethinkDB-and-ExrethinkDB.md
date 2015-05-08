@@ -48,9 +48,15 @@ All ReQL queries follow this general structure. Now that we’ve created a table
 ### Insert data
 Let’s insert three new documents into the authors table:
 
+```
+future: Code
+```
 
 We should get back an object that looks like this:
 
+```
+future: Code
+```
 
 The server should return an object with zero errors and three inserted documents. We didn’t specify any primary keys (by default, each table uses the id attribute for primary keys), so RethinkDB generated them for us. The generated keys are returned via the generated_keys attribute.
 
@@ -64,9 +70,11 @@ The insert command accepts a single document or an array of documents if you wan
 Now that we inserted some data, let’s see how we can query the database!
 
 **All documents in a table**
-To retrieve all documents from the table authors, we can simply run the query r.table('authors'):
+To retrieve all documents from the table authors, we can simply run the query:
 
-
+```
+future: Code
+```
 
 The result is an array of the three previously inserted documents, along with the generated id values.
 
@@ -75,6 +83,9 @@ Since the table might contain a large number of documents, the database returns 
 **Filter documents based on a condition**
 Let’s try to retrieve the document where the name attribute is set to William Adama. We can use a condition to filter the documents by chaining a filter command to the end of the query:
 
+```
+future: Code
+```
 
 This query returns a cursor with one document—the record for William Adama. The filter command evaluates the provided condition for every row in the table, and returns only the relevant rows. Here’s the new commands we used to construct the condition above:
 
@@ -84,6 +95,9 @@ This query returns a cursor with one document—the record for William Adama. Th
 
 Let’s use filter again to retrieve all authors who have more than two posts:
 
+```
+future: Code
+```
 
 In this case, we’re using a predicate that returns true only if the length of the array in the field posts is greater than two. This predicate contains two commands we haven’t seen before:
 
@@ -94,29 +108,22 @@ In this case, we’re using a predicate that returns true only if the length of 
 
 We can also efficiently retrieve documents by their primary key using the get command. We can use one of the ids generated in the previous example:
 
+```
+future: Code
+```
 
 Since primary keys are unique, the get command returns a single document. This way we can retrieve the document directly without converting a cursor to an array.
 
-Learn more about how RethinkDB can efficiently retrieve documents with secondary indexes.
+>Learn more about how RethinkDB can efficiently retrieve documents with [secondary indexes](http://www.rethinkdb.com/docs/secondary-indexes/javascript/).
 
-### Realtime feeds
-
-Feel free to skip this section if you don’t want to learn about realtime feeds yet. You can always go back and start a feed later.
-
-RethinkDB inverts the traditional database architecture by exposing an exciting new access model – instead of polling for changes, the developer can tell RethinkDB to continuously push updated query results to applications in realtime.
-
-To start a feed, open a new terminal and open a new RethinkDB connection. Then, run the following query:
-
-
-Now switch back to your first terminal. We’ll be updating and deleting some documents in the next two sections. As we run these commands, the feed will push notifications to your program. The code above will print the following messages in the second terminal:
-
-
-RethinkDB will notify your program of all changes in the authors table and will include the old value and the new value of each modified document. See the [changefeeds ](http://www.rethinkdb.com/docs/changefeeds)documentation entry for more details on how to use realtime feeds in RethinkDB.
 
 ### Update documents
 
 Let’s update all documents in the authors table and add a type field to note that every author so far is fictional:
 
+```
+future: Code
+```
 
 Since we changed three documents, the result should look like this:
 
@@ -131,6 +138,9 @@ Since we changed three documents, the result should look like this:
 
 Note that we first selected every author in the table, and then chained the update command to the end of the query. We could also update a subset of documents by filtering the table first. Let’s update William Adama’s record to note that he has the rank of Admiral:
 
+```
+future: Code
+```
 
 Since we only updated one document, we get back this object:
 
@@ -142,8 +152,12 @@ Since we only updated one document, we get back this object:
     "errors": 0,
     "deleted": 0
 }
+
 The update command allows changing existing fields in the document, as well as values inside of arrays. Let’s suppose Star Trek archaeologists unearthed a new speech by Jean-Luc Picard that we’d like to add to his posts:
 
+```
+future: Code
+```
 
 After processing this query, RethinkDB will add an additional post to Jean-Luc Picard’s document.
 
@@ -153,9 +167,12 @@ Browse the [API reference](http://www.rethinkdb.com/api/javascript/) for many mo
 
 Suppose we’d like to trim down our database and delete every document with less than three posts (sorry Laura and Jean-Luc):
 
+```
+future: Code
+```
 
 Since we have two authors with less than two posts, the result is:
-
+```
 {
     "unchanged": 0,
     "skipped": 0,
@@ -164,6 +181,25 @@ Since we have two authors with less than two posts, the result is:
     "errors": 0,
     "deleted": 2
 }
+```
+
+### Realtime feeds
+
+RethinkDB inverts the traditional database architecture by exposing an exciting new access model – instead of polling for changes, the developer can tell RethinkDB to continuously push updated query results to applications in realtime.
+
+To start a feed, open a new terminal and open a new RethinkDB connection. Then, run the following query:
+
+```
+future: Code
+```
+
+Now switch back to your first terminal. We’ll be updating and deleting some documents in the next two sections. As we run these commands, the feed will push notifications to your program. The code above will print the following messages in the second terminal:
+
+```
+future: Code
+```
+
+RethinkDB will notify your program of all changes in the authors table and will include the old value and the new value of each modified document. See the [changefeeds ](http://www.rethinkdb.com/docs/changefeeds)documentation entry for more details on how to use realtime feeds in RethinkDB.
 
 
 ### Learn more
