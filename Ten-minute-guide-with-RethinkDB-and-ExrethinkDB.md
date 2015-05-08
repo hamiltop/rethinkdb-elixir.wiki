@@ -12,7 +12,7 @@ Note: This guide is a work in progress, and is based off of the [official Ten mi
 </p>
 
 ### How this guide varies from the official ten minute guide.
-This guide is similar to the official RethinkDB ten minute guide, but is distinctly different in that it allows you to work with an actual Elixir project rather than just working through an interactive shell.  The advantage to this approach is that you're able to create code that better represents a real project.  If you haven't already setup your [Elixir-ExrethinkDB project](Setup-A-ExrethinkDB-Project), please do that now.  For the remainder of this guide we are going to assume that you have an **EX1** project up and running.  
+This guide is similar to the official RethinkDB ten minute guide, but is distinctly different in that it creates an Elixir project rather than just working through an interactive shell.  The advantage of this approach is that you're able to create a fully functional module that better represents a real project.  If you haven't already setup your [Elixir-ExrethinkDB project](Setup-A-ExrethinkDB-Project), please do that now.  For the remainder of this guide we are going to assume that you have an **EX1** project up and running.  
 
 ### Using the ExrethinkDB driver in a Elixir module.
 
@@ -25,6 +25,8 @@ When you first start RethinkDB, the server opens a port for the client drivers (
 
 
 The variable connection is now initialized and we can run queries.
+
+### Create a new database
 
 ### Create a new table
 By default, RethinkDB creates a database test. Let’s create a table authors within this database:
