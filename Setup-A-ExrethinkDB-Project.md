@@ -224,7 +224,8 @@ iex(1)> c "ex1.ex","lib"
 * "lib" is the directory that the module file is located at in the project.
 - You can start adding your code to the ex1.ex file. Just remember to re-compile the module after each change.
 
-
+## Next Steps:
+- [Work through the ten minute guide](Ten-minute-guide-with-RethinkDB-and-ExrethinkDB).
 
 
 
