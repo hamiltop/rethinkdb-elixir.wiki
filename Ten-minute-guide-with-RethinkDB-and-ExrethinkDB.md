@@ -14,7 +14,7 @@ Note: This guide is a work in progress, and is based off of the [official Ten mi
 ### How this guide varies from the official ten minute guide.
 This guide is similar to the official RethinkDB ten minute guide, but is distinctly different in that it creates an Elixir project rather than just working through an interactive shell.  The advantage of this approach is that you're able to create a fully functional module that better represents a real project.  If you haven't already setup your [Elixir-ExrethinkDB project](Setup-A-ExrethinkDB-Project), please do that now.  For the remainder of this guide we are going to assume that you have an **EX1** project up and running.  
 
-### Build up you [Elixir-ExrethinkDB project](Setup-A-ExrethinkDB-Project).
+### Build up your [Elixir-ExrethinkDB project](Setup-A-ExrethinkDB-Project).
 No that you have a basic project setup, we are going to start building up the **ex1.ex** file in the **lib** directory of your project.
 
 
