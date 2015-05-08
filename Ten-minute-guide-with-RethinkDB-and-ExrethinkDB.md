@@ -15,8 +15,7 @@ Note: This guide is a work in progress, and is based off of the [official Ten mi
 This guide is similar to the official RethinkDB ten minute guide, but is distinctly different in that it creates an Elixir project rather than just working through an interactive shell.  The advantage of this approach is that you're able to create a fully functional module that better represents a real project.  If you haven't already setup your [Elixir-ExrethinkDB project](Setup-A-ExrethinkDB-Project), please do that now.  For the remainder of this guide we are going to assume that you have an **EX1** project up and running.  
 
 ### Build up your [Elixir-ExrethinkDB project](Setup-A-ExrethinkDB-Project).
-No that you have a basic project setup, we are going to start adding basic CRUD functionality to the **ex1.ex** file in the **lib** directory of your project.
-
+No that you have a basic project setup, we are going to start adding basic **CRUD** (Create,Read,Update,Delete) functionality to the **ex1.ex** file in the **lib** directory of your project.
 
 ### Open a connection
 When you first start RethinkDB, the server opens a port for the client drivers (28015 by default). Let’s open a connection:
@@ -27,15 +26,13 @@ future: Code
 The variable connection is now initialized and we can run queries.
 
 ### Create a new database
-By default, RethinkDB creates a database named test.  However, in the real world we know that you will need to define your own database.  
-
+By default, RethinkDB creates a database named test.  However, in the real world we know that you will need to define your own database.  In this example we are creating a basic microblog that's focused on Sci-Fi TV shows.  Create the database as follows:  
 ```
 future: Code
 ```
 
-
 ### Create a new table
-Now that we have a new database defined, let’s create a table authors within this database:
+Now that we have a new database defined, let’s create a table named authors within this database:
 
 ```
 future: Code
