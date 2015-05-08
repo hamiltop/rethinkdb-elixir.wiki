@@ -62,8 +62,8 @@ The server should return an object with zero errors and three inserted documents
 
 There are a couple of things to note about this query:
 
-Each connection sets a default database to use during its lifetime (if you don’t specify one in connect, the default database is set to test). This way we can omit the db('test') command in our query. We won’t specify the database explicitly from now on, but if you want to prepend your queries with the db command, it won’t hurt.
-The insert command accepts a single document or an array of documents if you want to batch inserts. We use an array in this query instead of running three separate insert commands for each document.
+* Each connection sets a default database to use during its lifetime (if you don’t specify one in connect, the default database is set to test). This way we can omit the db('test') command in our query. We won’t specify the database explicitly from now on, but if you want to prepend your queries with the db command, it won’t hurt.
+* The insert command accepts a single document or an array of documents if you want to batch inserts. We use an array in this query instead of running three separate insert commands for each document.
 
 ### Retrieve documents
 
@@ -126,7 +126,7 @@ future: Code
 ```
 
 Since we changed three documents, the result should look like this:
-
+```
 {
     "unchanged": 0,
     "skipped": 0,
@@ -135,7 +135,7 @@ Since we changed three documents, the result should look like this:
     "errors": 0,
     "deleted":0
 }
-
+```
 Note that we first selected every author in the table, and then chained the update command to the end of the query. We could also update a subset of documents by filtering the table first. Let’s update William Adama’s record to note that he has the rank of Admiral:
 
 ```
@@ -143,7 +143,7 @@ future: Code
 ```
 
 Since we only updated one document, we get back this object:
-
+```
 {
     "unchanged": 0,
     "skipped": 0,
@@ -152,7 +152,7 @@ Since we only updated one document, we get back this object:
     "errors": 0,
     "deleted": 0
 }
-
+```
 The update command allows changing existing fields in the document, as well as values inside of arrays. Let’s suppose Star Trek archaeologists unearthed a new speech by Jean-Luc Picard that we’d like to add to his posts:
 
 ```
