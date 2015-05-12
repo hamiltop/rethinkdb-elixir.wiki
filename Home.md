@@ -1,4 +1,4 @@
-# Welcome to the RethinkDB-Elixir wiki!
+# The RethinkDB-Elixir wiki!
   * RethinkDB-Elixir, is a Pipeline enabled Rethinkdb client implemented in pure Elixir, and utilizes the JSON client protocol.  
 
 ### Getting Started With RethinkDB-Elixir
