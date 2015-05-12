@@ -1,5 +1,5 @@
 # Welcome to the RethinkDB wiki!
-  * ExrethinkDB, is a Pipeline enabled Rethinkdb client in pure Elixir.  ExrethinkDB is referred to as RethinkDB.
+  * ExrethinkDB, is a Pipeline enabled Rethinkdb client implmented in pure Elixir, and utilizes the JSON client protocol.  ExrethinkDB is referred to as RethinkDB.
 
 ### Getting Started With RethinkDB
   * [Setup A RethinkDB Project](Setup-A-ExrethinkDB-Project)
