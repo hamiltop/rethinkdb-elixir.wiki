@@ -10,10 +10,16 @@ Note: This guide is a work in progress, and is based off of the [official Ten mi
 </p>
 
 ### How this guide varies from the official ten minute guide.
-This guide is similar to the official RethinkDB ten minute guide, but is distinctly different in that it creates an Elixir project rather than just working through an interactive shell.  The advantage of this approach is that you're able to create a fully functional module that better represents a real project.  If you haven't already setup your [Elixir-ExrethinkDB project](Setup-A-ExrethinkDB-Project), please do that now.  For the remainder of this guide we are going to assume that you have an **EX1** project up and running.  
+This guide is similar to the official RethinkDB ten minute guide, but is slightly different in that it creates an Elixir project and utilizes the IEX interactive shell.  The advantage of this approach is that you're able to create a working module that better represents a real project, and shows you how to utilize it with IEX.  If you haven't already setup your [RethinkDB-Elixir project](Setup-A-RethinkDB-Elixir-Project), please do that now.  For the remainder of this guide we are going to assume that you have the example **EX1** project up and running.  You don't have to use the EX1 module name, and can substitute your own name if desired.  
 
-### Build up your [Elixir-ExrethinkDB project](Setup-A-ExrethinkDB-Project).
+### Build up your [RethinkDB-Elixir project](Setup-A-RethinkDB-Elixir-Project).
 No that you have a basic project setup, we are going to start adding basic **CRUD** (Create,Read,Update,Delete) functionality to the **ex1.ex** file in the **lib** directory of your project.
+
+### Using IEX with your module
+From you project directory type:
+```
+ /ex1$ iex -S mix
+```
 
 ### Open a connection
 When you first start RethinkDB, the server opens a port for the client drivers (28015 by default). Let’s open a connection:
