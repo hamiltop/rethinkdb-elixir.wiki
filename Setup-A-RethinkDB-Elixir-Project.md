@@ -5,7 +5,7 @@
 > build tool that provides tasks for creating, compiling, testing, handling dependencies, and more. 
 
 ### An Example Project
-Lets create an example project that gets us ready to use the ExrethinkDB driver.  Naturally, you need to have [Erlang](http://www.erlang.org), and [Elixir](http://elixir-lang.org/) installed and working properly before proceeding.  This guide also assumes that you are using a *nix based operating system like Ubuntu Linux.
+Lets create an example project that gets us ready to use the ExrethinkDB driver.  Naturally, you need to have [Erlang](http://www.erlang.org), and [Elixir](http://elixir-lang.org/) installed and working properly before proceeding.  Keep in mind that the exact version number of the libraries used in these examples may vary from the most current versions.  This guide also assumes that you are using a *nix based operating system like Ubuntu Linux.
 
 * Open a terminal window (ctrl + alt + t).
 * Create a directory for your project:
@@ -120,7 +120,6 @@ Unpacked package tarball (/home/youraccount/.hex/packages/poison-1.4.0.tar)
   the dependency build is outdated, please run `mix deps.compile`
 ```
 - To resolve the outdated build issue, all we need to do is follow the instructions at the end of the last commands output.  You will notice that the next command in this process is usually there to guide us; a nice touch from the great people working on Elixir.  Another nice touch, is that fact that **Mix** is also resolving the **[poison](https://hex.pm/packages/poison)** dependency that's required by ExrethinkDB with out our intervention. 
-
 ```
 example1/ex1$ mix deps.compile
 ```
@@ -162,7 +161,6 @@ example1/ex1$ mix deps
   locked at df14543
   ok
 ```
-- Note: The exact version numbers may vary from this example.
 
 ### Updating ExrethinkDB and other dependancies.
 
