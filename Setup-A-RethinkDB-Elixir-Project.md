@@ -73,7 +73,7 @@ Note: If everything is working properly, you should have similar results.
   end
 ```
 
-* Now we are ready to use the Mix utility to get the ExrethinkDB driver, and get it ready for use in the project.  From the project directory execute the following commands:
+* Now we are ready to use the Mix utility to get the RethinkDB-Elixir driver, and get it ready for use in the project.  From the project directory execute the following commands:
 
 - Use Mix to check for dependencies.
 ```
@@ -119,7 +119,7 @@ Unpacked package tarball (/home/youraccount/.hex/packages/poison-1.4.0.tar)
   locked at df14543
   the dependency build is outdated, please run `mix deps.compile`
 ```
-- To resolve the outdated build issue, all we need to do is follow the instructions at the end of the last commands output.  You will notice that the next command in this process is usually there to guide us; a nice touch from the great people working on Elixir.  Another nice touch, is that fact that **Mix** is also resolving the **[poison](https://hex.pm/packages/poison)** dependency that's required by ExrethinkDB with out our intervention. 
+- To resolve the outdated build issue, all we need to do is follow the instructions at the end of the last commands output.  You will notice that the next command in this process is usually there to guide us; a nice touch from the great people working on Elixir.  Another nice touch, is that fact that **Mix** is also resolving the **[poison](https://hex.pm/packages/poison)** dependency that's required by RethinkDB-Elixir with out our intervention. 
 ```
 example1/ex1$ mix deps.compile
 ```
@@ -164,7 +164,7 @@ example1/ex1$ mix deps
 
 ### Updating ExrethinkDB and other dependancies.
 
--  As ExrethinkDB, and other libraries evolve they need to be updated to the newest version.  One way to do this is as follows:
+-  As RethinkDB-Elixir, and other libraries evolve they need to be updated to the newest version.  One way to do this is as follows:
 
 ```
 example1/ex1$ mix deps.update --all
@@ -231,8 +231,7 @@ iex(1)> c "ex1.ex","lib"
 - You can start adding your code to the ex1.ex file. Just remember to re-compile the module after each change.
 
 ## Next Steps
-- [Work through the ten minute guide](Ten-minute-guide-with-RethinkDB-and-ExrethinkDB).
-
+- [Work through the ten minute guide](Ten-minute-guide-with-RethinkDB-Elixir).
 
 
 
