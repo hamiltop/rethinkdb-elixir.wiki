@@ -67,7 +67,9 @@ Note: If everything is working properly, you should have similar results.
 
 ```
   defp deps do
-    [{:exrethinkdb, github: "hamiltop/exrethinkdb"}]
+    [
+     {:rethinkdb, github: "hamiltop/rethinkdb-elixir"}
+    ]
   end
 ```
 
@@ -78,22 +80,23 @@ Note: If everything is working properly, you should have similar results.
 example1/ex1$ mix deps
 ```
 ```
-* exrethinkdb (git://github.com/hamiltop/exrethinkdb.git)
+* rethinkdb (git://github.com/hamiltop/rethinkdb-elixir.git)
   the dependency is not available, run `mix deps.get`
+
 ```
-- You will notice that the ExrethinkDB driver dependency is not not available, so lets get it:
+- You will notice that the **rethinkDB-elixir** driver dependency is not not available, so lets get it:
 
 ```
 example1/ex1$ mix deps.get
 ```
 ```
-* Getting exrethinkdb (git://github.com/hamiltop/exrethinkdb.git)
-Cloning into '/home/youruseraccount/example1/ex1/deps/exrethinkdb'...
-remote: Counting objects: 292, done.        
-remote: Compressing objects: 100% (77/77), done.        
-remote: Total 292 (delta 30), reused 0 (delta 0), pack-reused 213        
-Receiving objects: 100% (292/292), 57.47 KiB | 0 bytes/s, done.
-Resolving deltas: 100% (121/121), done.
+* Getting rethinkdb (git://github.com/hamiltop/rethinkdb-elixir.git)
+Cloning into '/home/youraccount/example1/ex1/deps/rethinkdb'...
+remote: Counting objects: 484, done.        
+remote: Compressing objects: 100% (132/132), done.        
+remote: Total 484 (delta 69), reused 0 (delta 0), pack-reused 352        
+Receiving objects: 100% (484/484), 98.32 KiB | 0 bytes/s, done.
+Resolving deltas: 100% (224/224), done.
 Checking connectivity... done.
 Running dependency resolution
 Dependency resolution completed successfully
@@ -101,8 +104,7 @@ Dependency resolution completed successfully
 * Getting poison (Hex package)
 Checking package (https://s3.amazonaws.com/s3.hex.pm/tarballs/poison-1.4.0.tar)
 Using locally cached package
-Unpacked package tarball (/home/youruseraccount/.hex/packages/poison-1.4.0.tar)
-
+Unpacked package tarball (/home/youraccount/.hex/packages/poison-1.4.0.tar)
 ``` 
 
 - When we execute the "$mix deps" command again we notice that the dependency build is outdated.
@@ -113,8 +115,8 @@ Unpacked package tarball (/home/youruseraccount/.hex/packages/poison-1.4.0.tar)
 * poison (Hex package)
   locked at 1.4.0 (poison)
   the dependency build is outdated, please run `mix deps.compile`
-* exrethinkdb (git://github.com/hamiltop/exrethinkdb.git)
-  locked at a533eaf
+* rethinkdb (git://github.com/hamiltop/rethinkdb-elixir.git)
+  locked at df14543
   the dependency build is outdated, please run `mix deps.compile`
 ```
 - To resolve the outdated build issue, all we need to do is follow the instructions at the end of the last commands output.  You will notice that the next command in this process is usually there to guide us; a nice touch from the great people working on Elixir.  Another nice touch, is that fact that **Mix** is also resolving the **[poison](https://hex.pm/packages/poison)** dependency that's required by ExrethinkDB with out our intervention. 
@@ -129,19 +131,25 @@ Compiled lib/poison/parser.ex
 Compiled lib/poison/decoder.ex
 Compiled lib/poison/encoder.ex
 Generated poison app
-==> exrethinkdb
-Compiled lib/exrethinkdb/lambda.ex
-Compiled lib/exrethinkdb/query/macros.ex
-Compiled lib/exrethinkdb.ex
-Compiled lib/exrethinkdb/connection.ex
-Compiled lib/exrethinkdb/query/joins.ex
-Compiled lib/exrethinkdb/query/string_manipulation.ex
-Compiled lib/exrethinkdb/query/math_logic.ex
-Compiled lib/exrethinkdb/response.ex
-Compiled lib/exrethinkdb/query.ex
-Generated exrethinkdb app
+==> rethinkdb
+Compiled lib/rethinkdb/lambda.ex
+Compiled lib/rethinkdb.ex
+Compiled lib/rethinkdb/pseudotypes.ex
+Compiled lib/rethinkdb/connection.ex
+Compiled lib/rethinkdb/query/macros.ex
+Compiled lib/rethinkdb/prepare.ex
+Compiled lib/rethinkdb/query/string_manipulation.ex
+Compiled lib/rethinkdb/query/database.ex
+Compiled lib/rethinkdb/query/joins.ex
+Compiled lib/rethinkdb/query/writing_data.ex
+Compiled lib/rethinkdb/query/control_structures.ex
+Compiled lib/rethinkdb/query.ex
+Compiled lib/rethinkdb/response.ex
+Compiled lib/rethinkdb/query/aggregation.ex
+Compiled lib/rethinkdb/query/math_logic.ex
+Generated rethinkdb app
 ```
-- When we execute the **mix deps** command again, we find that ExrethinkDB and [Poison](https://hex.pm/packages/poison) are ready to go.
+- When we execute the **mix deps** command again, we find that RethinkDB-Elixir and [Poison](https://hex.pm/packages/poison) are ready to go.
 
 ```
 example1/ex1$ mix deps
@@ -150,11 +158,11 @@ example1/ex1$ mix deps
 * poison 1.4.0 (Hex package)
   locked at 1.4.0 (poison)
   ok
-* exrethinkdb 0.0.2 (git://github.com/hamiltop/exrethinkdb.git)
-  locked at a533eaf
+* rethinkdb 0.0.5 (git://github.com/hamiltop/rethinkdb-elixir.git)
+  locked at df14543
   ok
-
 ```
+- Note: The exact version numbers may vary from this example.
 
 ### Updating ExrethinkDB and other dependancies.
 
@@ -164,7 +172,7 @@ example1/ex1$ mix deps
 example1/ex1$ mix deps.update --all
 ```
 ```
-* Updating exrethinkdb (git://github.com/hamiltop/exrethinkdb.git)
+* Updating rethinkdb (git://github.com/hamiltop/rethinkdb-elixir.git)
 Running dependency resolution
 Dependency resolution completed successfully
   poison: v1.4.0
@@ -176,8 +184,8 @@ example1/ex1$ mix deps
 * poison 1.4.0 (Hex package)
   locked at 1.4.0 (poison)
   ok
-* exrethinkdb (git://github.com/hamiltop/exrethinkdb.git)
-  locked at a533eaf
+* rethinkdb (git://github.com/hamiltop/rethinkdb-elixir.git)
+  locked at df14543
   the dependency build is outdated, please run `mix deps.compile`
 ```
 ```
@@ -190,11 +198,11 @@ example1/ex1$ mix deps
 * poison 1.4.0 (Hex package)
   locked at 1.4.0 (poison)
   ok
-* exrethinkdb 0.0.2 (git://github.com/hamiltop/exrethinkdb.git)
-  locked at a533eaf
+* rethinkdb 0.0.5 (git://github.com/hamiltop/rethinkdb-elixir.git)
+  locked at df14543
   ok
 ```
-- The findal **mix deps** command indicates that everything is up to date and ready to use.
+- The final **mix deps** command indicates that everything is up to date and ready to use.
 
 ### Compiling the example module, EX1, from the Elixir interactive shell.
 
@@ -226,7 +234,6 @@ iex(1)> c "ex1.ex","lib"
 
 ## Next Steps
 - [Work through the ten minute guide](Ten-minute-guide-with-RethinkDB-and-ExrethinkDB).
-
 
 
 
