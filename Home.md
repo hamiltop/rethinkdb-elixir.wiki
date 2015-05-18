@@ -10,4 +10,5 @@
 
 
 **Pipeline Note:**
+<br />
 "pipeline enabled" - This driver, unlike the official Rethinkdb drivers, takes advantage of connection pipelining, where multiple requests can be sent across the same connection and will be processed in parallel.  This is distinctly different than an Elixir [pipeline](http://elixir-lang.org/getting-started/mix-otp/docs-tests-and-pipelines.html#pipelines).
