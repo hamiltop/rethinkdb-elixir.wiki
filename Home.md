@@ -1,5 +1,5 @@
 # The RethinkDB-Elixir wiki!
-  * RethinkDB-Elixir, is a [pipeline](http://elixir-lang.org/getting-started/mix-otp/docs-tests-and-pipelines.html#pipelines) enabled [Rethinkdb](http://www.rethinkdb.com/) 2.0+ client that's implemented in Elixir.  It utilizes the Rethinkdb JSON client protocol, and replaces an [older driver](https://github.com/azukiapp/elixir-rethinkdb) that utilized protocol buffers.  
+  * RethinkDB-Elixir, is a pipline enabled (see not below) [Rethinkdb](http://www.rethinkdb.com/) 2.0+ client that's implemented in Elixir.  It utilizes the Rethinkdb JSON client protocol, and replaces an [older driver](https://github.com/azukiapp/elixir-rethinkdb) that utilized protocol buffers.  
 
 ### Getting Started With RethinkDB-Elixir
   * [Setup A RethinkDB-Elixir Project](Setup-A-RethinkDB-Elixir-Project)
@@ -8,4 +8,6 @@
 ###  Using RethinkDB-Elixir with frameworks
   *  [A tutorial that uses the Phoenix Web Framework](http://manukall.de/2015/04/25/building-a-simple-chat-app-in-elixir-with-phoenix-and-rethinkdb/).  Please note that this tutorial doesn't currently work with newer version of the RethinkDB-Elixir driver.
 
-  
+
+**Pipeline Note:**
+"pipeline enabled" - This driver, unlike the official Rethinkdb drivers, takes advantage of connection pipelining, where multiple requests can be sent across the same connection and will be processed in parallel.  This is distinctly different than an Elixir [pipeline](http://elixir-lang.org/getting-started/mix-otp/docs-tests-and-pipelines.html#pipelines).
