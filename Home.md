@@ -9,6 +9,6 @@
   *  [A tutorial that uses the Phoenix Web Framework](http://manukall.de/2015/04/25/building-a-simple-chat-app-in-elixir-with-phoenix-and-rethinkdb/).  Please note that this tutorial doesn't currently work with newer version of the RethinkDB-Elixir driver.
 
 
-**Pipeline Note:**
+**Note:**
 <br />
-"pipeline enabled" - This driver, unlike the official Rethinkdb drivers, takes advantage of connection pipelining, where multiple requests can be sent across the same connection and will be processed in parallel.  This is distinctly different than an Elixir [pipeline](http://elixir-lang.org/getting-started/mix-otp/docs-tests-and-pipelines.html#pipelines).
+"Pipeline Enabled" - This driver, unlike the official Rethinkdb drivers, takes advantage of connection pipelining, where multiple requests can be sent across the same connection and will be processed in parallel.  This is distinctly different than an Elixir [pipeline](http://elixir-lang.org/getting-started/mix-otp/docs-tests-and-pipelines.html#pipelines).
