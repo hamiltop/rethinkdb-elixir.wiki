@@ -3,9 +3,9 @@
 
 ### Getting Started With RethinkDB-Elixir
 
-<div style="font-size: 20px;">
-  [ Beginners Tip! ] When working with RethinkDB-Elixir, please keep in mind that it doesn't implement ORM functionality like [Thinky](https://thinky.io/), and generally mimics the behavior of the ReQL data explorer. It's often very useful to prototype your query in the ReQL explorer before writing your RethinkDB-Elixir code.
-</div>
+
+>[ Beginners Tip! ] When working with RethinkDB-Elixir, please keep in mind that it doesn't implement ORM functionality like [Thinky](https://thinky.io/), and generally mimics the behavior of the ReQL data explorer. It's often very useful to prototype your query in the ReQL explorer before writing your RethinkDB-Elixir code.
+
 
   * [Setup A RethinkDB-Elixir Project](Setup-A-RethinkDB-Elixir-Project)
   * [Ten minute guide with RethinkDB-Elixir](Ten-minute-guide-with-RethinkDB-Elixir)
