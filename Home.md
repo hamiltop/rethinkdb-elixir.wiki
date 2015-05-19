@@ -2,7 +2,11 @@
   * RethinkDB-Elixir, is a pipline enabled (see note below) [Rethinkdb](http://www.rethinkdb.com/) 2.0+ client that's implemented in Elixir.  It utilizes the Rethinkdb JSON client protocol, and replaces an [older driver](https://github.com/azukiapp/elixir-rethinkdb) that utilized protocol buffers.
 
 ### Getting Started With RethinkDB-Elixir
-  * [ Beginners Tip! ] When working with RethinkDB-Elixir, please keep in mind that it doesn't implement ORM functionality like [Thinky](https://thinky.io/), and generally mimics the behavior of the ReQL data explorer. It's often very useful to prototype your query in the ReQL explorer before writing your RethinkDB-Elixir code.
+
+<div style="font-size: 20px;">
+  [ Beginners Tip! ] When working with RethinkDB-Elixir, please keep in mind that it doesn't implement ORM functionality like [Thinky](https://thinky.io/), and generally mimics the behavior of the ReQL data explorer. It's often very useful to prototype your query in the ReQL explorer before writing your RethinkDB-Elixir code.
+</div>
+
   * [Setup A RethinkDB-Elixir Project](Setup-A-RethinkDB-Elixir-Project)
   * [Ten minute guide with RethinkDB-Elixir](Ten-minute-guide-with-RethinkDB-Elixir)
 
