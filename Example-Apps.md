@@ -1,6 +1,4 @@
-Example Apps
-
-
+<br>
 
 ### Basic Phoenix Example
 
