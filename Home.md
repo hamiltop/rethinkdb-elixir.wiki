@@ -12,8 +12,8 @@
 
 ###  Using RethinkDB-Elixir with frameworks
   *  [A tutorial that uses the Phoenix Web Framework](http://manukall.de/2015/04/25/building-a-simple-chat-app-in-elixir-with-phoenix-and-rethinkdb/).  Please note that this tutorial doesn't currently work with newer version of the RethinkDB-Elixir driver.
-  *  [Getting Started with RethinkDB and the Phoenix Framework - Introduction](http://ryanswapp.com/2015/11/28/getting-started-with-rethinkdb-and-phoenix-framework/)
-  *  [Getting Started with RethinkDB and the Phoenix Framework - Build an App](http://ryanswapp.com/2016/01/02/getting-started-with-rethinkdb-and-the-phoenix-framework-building-an-app/) This tutorial shows you how to set up a supervised connection to database and convert controller code to use RethinkDB
+  *  [Getting Started with RethinkDB and the Phoenix Framework - Introduction](https://medium.com/@ryanswapp/getting-started-with-rethinkdb-and-the-phoenix-framework-f55d767b9b07)
+  *  [Getting Started with RethinkDB and the Phoenix Framework - Build an App](https://medium.com/@ryanswapp/getting-started-with-rethinkdb-and-the-phoenix-framework-building-an-app-a952d2c4c491) This tutorial shows you how to set up a supervised connection to database and convert controller code to use RethinkDB
 
 ---
 **Note:**
