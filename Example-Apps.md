@@ -11,3 +11,7 @@ https://github.com/whitfieldc/maru_rethink_todo
 ### Changefeed Demo
 
 https://github.com/hamiltop/friends-demo
+
+### Collaborative Editor with Phoenix and TinyMCE
+
+https://github.com/et/collaborative-editor
