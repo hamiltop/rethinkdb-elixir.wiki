@@ -21,10 +21,16 @@ From you project directory type:
  /ex1$ iex -S mix
 ```
 
+### Import a few modules for convenience
+From the iex prompt type:
+```
+import RethinkDB.Query
+```
+
 ### Open a connection
 When you first start RethinkDB, the server opens a port for the client drivers (28015 by default). Let’s open a connection:
 ```
-future: Code
+{:ok, conn} = RethinkDB.Connection.start_link([db: :test])
 ```
 
 The variable connection is now initialized and we can run queries.
@@ -32,34 +38,74 @@ The variable connection is now initialized and we can run queries.
 ### Create a new database
 By default, RethinkDB creates a database named test.  However, in the real world we know that you will need to define your own database.  In this example we are creating a basic microblog that's focused on Sci-Fi TV shows.  Create the database as follows:  
 ```
-future: Code
+db_create("sciblog") |> RethinkDB.run(conn)
 ```
 
 ### Create a new table
 Now that we have a new database defined, let’s create a table named authors within this database:
 
 ```
-future: Code
+db("sciblog") |> table_create("authors") |> RethinkDB.run(conn)
 ```
 
-(The config_changes field contains metadata about the newly created table; for more details, read about the [tableCreate](http://www.rethinkdb.com/api/javascript/table_create/) command.) There are a couple of things you should note about this query:
+The result will be something like:
+
+```
+{:ok,
+ %RethinkDB.Record{data: %{"config_changes" => [%{"new_val" => %{"db" => "sciblog",
+         "durability" => "hard", "id" => "1a500897-86a5-43c1-ad4c-6cbacbc1b80a",
+         "indexes" => [], "name" => "authors", "primary_key" => "id",
+         "shards" => [<shard data>],
+         "write_acks" => "majority"}, "old_val" => nil}],
+    "tables_created" => 1}, profile: nil}}
+```
+
+(The config_changes field contains metadata about the newly created table; for more details, read about the [table_create](https://hexdocs.pm/rethinkdb/RethinkDB.Query.html#table_create/1) command.) There are a couple of things you should note about this query:
 
 * First, we select the database test with the db command.
-* Then, we add the [tableCreate](http://www.rethinkdb.com/api/javascript/table_create/) command to create the actual table.
-* Lastly, we call run(connection, callback) in order to send the query to the server.
+* Then, we add the [table_create](https://hexdocs.pm/rethinkdb/RethinkDB.Query.html#table_create/1) command to create the actual table.
+* Lastly, we call [run(query, conn, opts \\ [])](https://hexdocs.pm/rethinkdb/RethinkDB.Connection.html#run/3) in order to send the query to the server.
 All ReQL queries follow this general structure. Now that we’ve created a table, let’s insert some data!
+
+### Reconnect to the New Database
+If you wanted to, you could prefix all of your queries with db("sciblog"). For convenience, however, let's reconnect to the newly created database:
+```
+{:ok, conn} = RethinkDB.Connection.start_link([db: :sciblog])
+```
 
 ### Insert data
 Let’s insert three new documents into the authors table:
 
 ```
-future: Code
+table("authors") |> insert([%{ name: "William Adama", tv_show: "Battlestar Galactica",
+                               posts: [
+                                 %{title: "Decommissioning speech", content: "The Cylon War is long over..."},
+                                 %{title: "We are at war", content: "Moments ago, this ship received word..."},
+                                 %{title: "The new Earth", content: "The discoveries of the past few days..."}
+                               ]
+                             },
+                            %{ name: "Laura Roslin", tv_show: "Battlestar Galactica",
+                               posts: [
+                                 %{title: "The oath of office", content: "I, Laura Roslin, ..."},
+                                 %{title: "They look like us", content: "The Cylons have the ability..."}
+                               ]
+                            },
+                            %{ name: "Jean-Luc Picard", tv_show: "Star Trek TNG",
+                               posts: [
+                                 %{title: "Civil rights", content: "There are some words I've known since..."}
+                               ]
+                            }]) |> RethinkDB.run(conn)
 ```
 
 We should get back an object that looks like this:
 
 ```
-future: Code
+{:ok,
+ %RethinkDB.Record{data: %{"deleted" => 0, "errors" => 0,
+    "generated_keys" => ["8acf3301-e308-4b55-9345-5600a2f93fa6",
+     "0d65b143-de20-49ac-91b4-816752ec1319",
+     "9dfa83c3-3428-4309-8675-0b2575867f21"], "inserted" => 3, "replaced" => 0,
+    "skipped" => 0, "unchanged" => 0}, profile: nil}}
 ```
 
 The server should return an object with zero errors and three inserted documents. We didn’t specify any primary keys (by default, each table uses the id attribute for primary keys), so RethinkDB generated them for us. The generated keys are returned via the generated_keys attribute.
@@ -77,7 +123,7 @@ Now that we inserted some data, let’s see how we can query the database!
 To retrieve all documents from the table authors, we can simply run the query:
 
 ```
-future: Code
+table("authors") |> RethinkDB.run(conn)
 ```
 
 The result is an array of the three previously inserted documents, along with the generated id values.
@@ -88,37 +134,36 @@ Since the table might contain a large number of documents, the database returns 
 Let’s try to retrieve the document where the name attribute is set to William Adama. We can use a condition to filter the documents by chaining a filter command to the end of the query:
 
 ```
-future: Code
+table("authors") |> filter(%{name: "William Adama"}) |> RethinkDB.run(conn)
 ```
 
-This query returns a cursor with one document—the record for William Adama. The filter command evaluates the provided condition for every row in the table, and returns only the relevant rows. Here’s the new commands we used to construct the condition above:
+This query returns one document — the record for William Adama. The filter command evaluates the provided condition for every row in the table, and returns only the relevant rows. Here’s the new commands we used to construct the condition above:
 
-* r.row refers to the currently visited document.
-* r.row('name') refers to the value of the field name of the visited document.
-* The eq command returns true if two values are equal (in this case, the field name and the string William Adama).
+* [filter](https://hexdocs.pm/rethinkdb/RethinkDB.Query.html#filter/2) will return documents that match.
+* In this case, the field name and the string "William Adama" will be matched.
 
 Let’s use filter again to retrieve all authors who have more than two posts:
 
 ```
-future: Code
+table("authors") |> filter(count("posts") > 2) |> RethinkDB.run(conn)
 ```
 
 In this case, we’re using a predicate that returns true only if the length of the array in the field posts is greater than two. This predicate contains two commands we haven’t seen before:
 
-* The count command returns the size of the array.
-* The gt command returns true if a value is greater than the specified value (in this case, if the number of posts is greater than two).
+* The [count](https://hexdocs.pm/rethinkdb/RethinkDB.Query.html#count/2) command returns the size of the array.
+* The expression returns true if a value is greater than the specified value (in this case, if the number of posts is greater than two).
 
 **Retrieve documents by primary key**
 
 We can also efficiently retrieve documents by their primary key using the get command. We can use one of the ids generated in the previous example:
 
 ```
-future: Code
+table("authors") |> RethinkDB.Query.get("9dfa83c3-3428-4309-8675-0b2575867f21") |> RethinkDB.run(conn)
 ```
 
 Since primary keys are unique, the get command returns a single document. This way we can retrieve the document directly without converting a cursor to an array.
 
->Learn more about how RethinkDB can efficiently retrieve documents with [secondary indexes](http://www.rethinkdb.com/docs/secondary-indexes/javascript/).
+> Learn more about how RethinkDB can efficiently retrieve documents with [secondary indexes](http://www.rethinkdb.com/docs/secondary-indexes/javascript/).
 
 
 ### Update documents
@@ -126,36 +171,26 @@ Since primary keys are unique, the get command returns a single document. This w
 Let’s update all documents in the authors table and add a type field to note that every author so far is fictional:
 
 ```
-future: Code
+table("authors") |> update(%{type: "fictional"}) |> RethinkDB.run(conn)
 ```
 
 Since we changed three documents, the result should look like this:
 ```
-{
-    "unchanged": 0,
-    "skipped": 0,
-    "replaced": 3,
-    "inserted": 0,
-    "errors": 0,
-    "deleted":0
-}
+{:ok,
+ %RethinkDB.Record{data: %{"deleted" => 0, "errors" => 0, "inserted" => 0,
+    "replaced" => 3, "skipped" => 0, "unchanged" => 0}, profile: nil}}
 ```
 Note that we first selected every author in the table, and then chained the update command to the end of the query. We could also update a subset of documents by filtering the table first. Let’s update William Adama’s record to note that he has the rank of Admiral:
 
 ```
-future: Code
+table("authors") |> filter(%{name: "William Adama"}) |> update(%{rank: "admiral"}) |> RethinkDB.run(conn)
 ```
 
 Since we only updated one document, we get back this object:
 ```
-{
-    "unchanged": 0,
-    "skipped": 0,
-    "replaced": 1,
-    "inserted": 0,
-    "errors": 0,
-    "deleted": 0
-}
+{:ok,
+ %RethinkDB.Record{data: %{"deleted" => 0, "errors" => 0, "inserted" => 0,
+    "replaced" => 1, "skipped" => 0, "unchanged" => 0}, profile: nil}}
 ```
 The update command allows changing existing fields in the document, as well as values inside of arrays. Let’s suppose Star Trek archaeologists unearthed a new speech by Jean-Luc Picard that we’d like to add to his posts:
 
