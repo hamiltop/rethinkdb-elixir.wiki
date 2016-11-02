@@ -145,7 +145,7 @@ This query returns one document — the record for William Adama. The filter com
 Let’s use filter again to retrieve all authors who have more than two posts:
 
 ```
-table("authors") |> filter(count("posts") > 2) |> RethinkDB.run(conn)
+table("authors") |> filter(lambda fn (a) -> count(a["posts"]) > 2 end) |> RethinkDB.run(conn))
 ```
 
 In this case, we’re using a predicate that returns true only if the length of the array in the field posts is greater than two. This predicate contains two commands we haven’t seen before:
